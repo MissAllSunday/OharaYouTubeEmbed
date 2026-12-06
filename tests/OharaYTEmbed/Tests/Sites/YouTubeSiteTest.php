@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OharaYTEmbed\Tests\Sites;
 
+use OharaYTEmbed\Services\OembedService;
 use OharaYTEmbed\Sites\YouTubeSite;
 use PHPUnit\Framework\TestCase;
 
@@ -43,6 +44,16 @@ class YouTubeSiteTest extends TestCase
     {
         $this->assertSame('', $this->site->extractVideoId('https://youtube.com/invalid/structure'));
         $this->assertSame('', $this->site->extractVideoId('https://example.com/watch?v=MBdfBTXWtFo'));
+    }
+
+    public function testFallbackThumbnailUsesTheVideoId(): void
+    {
+        $params = (new OembedService())->hydrateFromResponse(null, 'MBdfBTXWtFo', $this->site);
+
+        $this->assertSame(
+            'https://img.youtube.com/vi/MBdfBTXWtFo/hqdefault.jpg',
+            rawurldecode($params->thumbnailUrl)
+        );
     }
 
     public static function validUrlProvider(): array

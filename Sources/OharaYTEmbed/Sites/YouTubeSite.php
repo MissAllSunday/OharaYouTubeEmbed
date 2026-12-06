@@ -33,6 +33,6 @@ final class YouTubeSite extends VideoProvider
 
     public function getDefaultThumbUrl(): string
     {
-        return 'https://img.youtube.com/vi/' . $this->getIdentifier() . '/hqdefault.jpg';
+        return 'https://img.youtube.com/vi/{video_id}/hqdefault.jpg';
     }
 }

@@ -32,7 +32,7 @@ class OembedService
 
         $rawThumbnail = $data['thumbnail_url'] ?? '';
         if (empty($rawThumbnail)) {
-            $rawThumbnail = $site->getDefaultThumbUrl();
+            $rawThumbnail = str_replace('{video_id}', $videoId, $site->getDefaultThumbUrl());
         }
         $videoData[EmbedParams::KEY_THUMBNAIL_URL] = rawurlencode((string) $rawThumbnail);
 
